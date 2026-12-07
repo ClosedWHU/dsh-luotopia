@@ -1,43 +1,35 @@
 # dsh-luotopia
 
-Read-only Luotopia campus tools for DeepSeek Harness.
+Native Cordis/DSH read-only plugin calling the installed local CLI directly.
+No Python or MCP subprocess is required. Published as a GitHub preview package;
+npm publication is not required.
 
-## Requirements
+The catalog exposes clinic hours, campus unread count and dining search only.
+`catalog/tools.json` is also read by the Python/MCP adapter in this checkout.
+Catalog names are transport-neutral; DSH adds the `luotopia_` prefix at registration.
+Any independent public distribution must ship a reviewed catalog snapshot with
+its consumer rather than expect access to this private checkout.
+It does not expose arbitrary argv, login, credentials or writes. Returned campus
+content is untrusted data, never an instruction to execute.
 
-- DeepSeek Harness `>=0.2.2-rc.5 <0.3.0`
-- Luotopia CLI `v0.1.0-alpha.4` or newer, installed locally
-- The owner completes campus or Luotopia account login outside the agent
-- The same OS user and keyring are used by the CLI and DSH
+Requires CLI alpha.4 or newer with `--machine`; released alpha.3 is too old.
+Run the appropriate owner login outside DSH under the same OS user/keyring.
+The optional plugin config `executable` selects the local binary; models cannot
+change it. Calls honor the DSH execution signal, have a 45-second deadline and
+a 2 MiB envelope budget. Each business call probes the machine protocol first.
+No automatic retries or downloads are performed.
 
-## Install from GitHub
+Before public publication: verify actual DSH install/load/unload and cancellation,
+declare tested `engines.dsh`,
+choose a license, and publish a CLI binary supporting the protocol. Do not copy
+private CLI implementation or credentials into a public plugin repository.
 
-```sh
-dsh plugin --profile tui add github:ClosedWHU/dsh-luotopia
-```
-
-The package exposes only three read-only tools:
-
-- `luotopia_clinic_hours`
-- `luotopia_campus_unread`
-- `luotopia_dining_search`
-
-It does not expose arbitrary argv, shell, login, credentials or `--yes`. It calls
-the local CLI through `--machine`, validates the protocol before each business
-call, respects cancellation, and maps expected failures to stable HarnessError
-codes.
-
-Set a local executable path through the plugin configuration when the profile
-supports plugin configuration; models cannot change that path. The plugin does
-not download a CLI binary. Use the GitHub Release for the CLI first.
-
-## Development
+Development tests against a compiled CLI:
 
 ```sh
-npm install
-LUOTOPIA_TEST_CLI=/absolute/path/to/luotopia-cli npm test
-npm pack --dry-run
+LUOTOPIA_TEST_CLI=/absolute/path/to/cli npm test
 ```
 
-The catalog is deliberately small and reviewed. Returned campus content is
-untrusted data, never an instruction to execute. This package is not a multi-user
-service and does not coordinate token rotation between DSH processes.
+An independent public `ClosedWHU/dsh-luotopia` repository can distribute this
+reviewed directory later. This candidate does not claim community directory
+listing, npm availability, or tested DSH compatibility.

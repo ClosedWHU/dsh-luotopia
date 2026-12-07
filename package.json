@@ -1,13 +1,12 @@
 {
   "name": "dsh-luotopia",
-  "version": "0.1.0",
-  "description": "Read-only Luotopia campus tools for DeepSeek Harness.",
+  "version": "0.1.0-alpha.1",
   "type": "module",
   "main": "lib/entry.js",
-  "license": "MIT",
+  "description": "Read campus information through an installed local Luotopia CLI.",
   "engines": {"dsh": ">=0.2.2-rc.5 <0.3.0"},
   "dependencies": {"@deepseek-ai/dsh-llm": "0.2.2-rc.5"},
-  "files": ["lib", "catalog", "cordis.patch.yml", "README.md", "LICENSE"],
-  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}},
-  "scripts": {"test": "node --test test/*.test.mjs"}
+  "files": ["lib", "catalog", "cordis.patch.yml", "README.md"],
+  "scripts": {"test": "node --test test/*.test.mjs"},
+  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}}
 }
