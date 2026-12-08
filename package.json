@@ -1,6 +1,6 @@
 {
   "name": "dsh-luotopia",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.5",
   "type": "module",
   "main": "lib/entry.js",
   "description": "Read campus information through an installed local Luotopia CLI.",

@@ -19,5 +19,19 @@
     "description": "Search dining spots. The owner must sign in with account login outside the agent first.",
     "parameters": {"type":"object","properties":{"query":{"type":"string","minLength":1},"limit":{"type":"integer","minimum":1,"maximum":50,"default":20}},"required":["query"],"additionalProperties":false},
     "argv": ["dining","search","--json"]
+  },
+  {
+    "name": "weather",
+    "description": "Read current weather and air quality for coordinates using the public weather service.",
+    "outputSchema": {"type":"object","additionalProperties":true},
+    "parameters": {"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"name":{"type":"string"}},"required":["lat","lon"],"additionalProperties":false},
+    "argv": ["weather","--json"]
+  },
+  {
+    "name": "pollen",
+    "description": "Read the nearest supported city pollen level for coordinates.",
+    "outputSchema": {"type":"object","additionalProperties":true},
+    "parameters": {"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"}},"required":["lat","lon"],"additionalProperties":false},
+    "argv": ["pollen","--json"]
   }
 ]

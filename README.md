@@ -12,7 +12,7 @@ its consumer rather than expect access to this private checkout.
 It does not expose arbitrary argv, login, credentials or writes. Returned campus
 content is untrusted data, never an instruction to execute.
 
-Requires CLI alpha.4 or newer with `--machine`; released alpha.3 is too old.
+Requires CLI alpha.5 or newer with `--machine`; older alpha builds are too old.
 Run the appropriate owner login outside DSH under the same OS user/keyring.
 The optional plugin config `executable` selects the local binary; models cannot
 change it. Calls honor the DSH execution signal, have a 45-second deadline and
