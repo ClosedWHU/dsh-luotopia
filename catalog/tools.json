@@ -33,5 +33,26 @@
     "outputSchema": {"type":"object","additionalProperties":true},
     "parameters": {"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"}},"required":["lat","lon"],"additionalProperties":false},
     "argv": ["pollen","--json"]
+  },
+  {
+    "name": "campus_map_search",
+    "description": "Search public WHU campus map places. Results contain names and coordinates only.",
+    "outputSchema": {"type":"object","required":["resultCount","totalMatches","pois"],"additionalProperties":false,"properties":{"resultCount":{"type":"integer","minimum":0},"totalMatches":{"type":"integer","minimum":0},"pois":{"type":"array","items":{"type":"object","required":["name","latitude","longitude"],"additionalProperties":false,"properties":{"name":{"type":"string"},"latitude":{"type":"number"},"longitude":{"type":"number"},"typeName":{"type":"string"},"district":{"type":"string"}}}}}},
+    "parameters": {"type":"object","properties":{"keyword":{"type":"string","minLength":1},"limit":{"type":"integer","minimum":1,"maximum":50,"default":10}},"required":["keyword"],"additionalProperties":false},
+    "argv": ["map", "search", "--json"]
+  },
+  {
+    "name": "notification_list",
+    "description": "Read the signed-in user's campus notification list without exposing private account fields.",
+    "outputSchema": {"type":"object","required":["total","hasMore","notifications"],"additionalProperties":false,"properties":{"total":{"type":"integer","minimum":0},"hasMore":{"type":"boolean"},"notifications":{"type":"array","items":{"type":"object","required":["id","type","status","title","message","createdAt","isRead"],"additionalProperties":false,"properties":{"id":{"type":"integer","minimum":1},"type":{"type":"string"},"status":{"type":"string"},"title":{"type":"string"},"message":{"type":"string"},"createdAt":{"type":"string"},"isRead":{"type":"boolean"}}}}}},
+    "parameters": {"type":"object","properties":{"limit":{"type":"integer","minimum":1,"maximum":50,"default":20},"offset":{"type":"integer","minimum":0,"default":0}},"additionalProperties":false},
+    "argv": ["notification", "list", "--json"]
+  },
+  {
+    "name": "notification_unread",
+    "description": "Read the signed-in user's campus notification unread count.",
+    "outputSchema": {"type":"object","required":["unreadCount"],"additionalProperties":false,"properties":{"unreadCount":{"type":"integer","minimum":0}}},
+    "parameters": {"type":"object","properties":{},"additionalProperties":false},
+    "argv": ["notification", "unread", "--json"]
   }
 ]

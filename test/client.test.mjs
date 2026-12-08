@@ -10,7 +10,7 @@ test('real CLI offline query returns clinic data', async () => {
 });
 
 test('catalog includes public coordinate tools without widening writes', () => {
-  assert.deepEqual(catalog.map(tool => tool.name), ['clinic_hours', 'campus_unread', 'dining_search', 'weather', 'pollen']);
+  assert.deepEqual(catalog.map(tool => tool.name), ['clinic_hours', 'campus_unread', 'dining_search', 'weather', 'pollen', 'campus_map_search', 'notification_list', 'notification_unread']);
   assert.equal(catalog.some(tool => tool.name.includes('send')), false);
 });
 
